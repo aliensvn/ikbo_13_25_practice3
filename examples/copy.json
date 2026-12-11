@@ -1,0 +1,15 @@
+[
+  {"op": "LOAD", "args": [0, 0]},
+  {"op": "LOAD", "args": [1, 12]},
+  {"op": "WRITE", "args": [1, 0, 100]},
+  {"op": "READ", "args": [0, 2, 100]},
+  {"op": "WRITE", "args": [2, 0, 200]},
+  {"op": "LOAD", "args": [1, 25]},
+  {"op": "WRITE", "args": [1, 0, 101]},
+  {"op": "READ", "args": [0, 2, 101]},
+  {"op": "WRITE", "args": [2, 0, 201]},
+  {"op": "LOAD", "args": [1, 37]},
+  {"op": "WRITE", "args": [1, 0, 102]},
+  {"op": "READ", "args": [0, 2, 102]},
+  {"op": "WRITE", "args": [2, 0, 202]}
+]
