@@ -44,6 +44,8 @@ class Machine:
             reg[c] = mem[reg[b] + rest[0]]
         elif opcode == LAYOUTS['WRITE'][0]:
             mem[reg[c] + rest[0]] = reg[b]
+        elif opcode == LAYOUTS['POPCNT'][0]:
+            reg[b] = mem[c].bit_count()
         else:
             raise ValueError('Unsupported instruction')
 
