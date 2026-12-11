@@ -26,6 +26,17 @@ def fields(command):
                      zip('ABCD', command))
 
 
+def encode(command):
+    """Pack instruction fields into four little-endian bytes."""
+    opcode, *args = command
+    widths = next(w for code, w in LAYOUTS.values() if code == opcode)
+    word, shift = opcode, OP_BITS
+    for value, width in zip(args, widths):
+        word |= value << shift
+        shift += width
+    return word.to_bytes(WORD_BYTES, "little")
+
+
 def main():
     """Run the assembler CLI."""
     parser = argparse.ArgumentParser()
@@ -34,9 +45,12 @@ def main():
     parser.add_argument('--test', action='store_true')
     args = parser.parse_args()
     commands = parse(args.source.read_text(encoding='utf-8'))
+    binary = [encode(command) for command in commands]
+    args.output.write_bytes(b"".join(binary))
+    print(f"Команд: {len(commands)}")
     if args.test:
-        for command in commands:
-            print(fields(command))
+        for chunk in binary:
+            print(", ".join(f"0x{byte:02X}" for byte in chunk))
 
 
 if __name__ == '__main__':
