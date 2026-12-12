@@ -1,7 +1,7 @@
 """Interpreter with unified word-addressed memory."""
 import argparse
 from pathlib import Path
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et 
 from isa import LAYOUTS, OP_BITS, WORD_BYTES, REG_COUNT, MEM_SIZE
 
 
@@ -58,12 +58,12 @@ class Machine:
         """Save an inclusive memory range as XML."""
         if not 0 <= start <= end < MEM_SIZE:
             raise ValueError('Invalid memory range')
-        root = ET.Element('memory')
+        root = et.Element('memory')
         for address in range(start, end + 1):
-            cell = ET.SubElement(root, 'cell', address=str(address))
+            cell = et.SubElement(root, 'cell', address=str(address))
             cell.text = str(self.memory[address])
-        ET.indent(root)
-        ET.ElementTree(root).write(path, encoding='utf-8',
+        et.indent(root)
+        et.ElementTree(root).write(path, encoding='utf-8',
                                    xml_declaration=True)
 
 

@@ -3,7 +3,7 @@ import sys
 import unittest
 from pathlib import Path
 import tempfile
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as et
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
@@ -52,4 +52,4 @@ class VmTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'dump.xml'
             run_example('vector1').dump(path, 200, 206)
-            self.assertEqual(len(ET.parse(path).getroot()), 7)
+            self.assertEqual(len(et.parse(path).getroot()), 7)
